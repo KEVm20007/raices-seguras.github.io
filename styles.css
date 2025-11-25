@@ -1,0 +1,446 @@
+:root {
+    --primary: #1e40af;
+    --secondary: #ea580c;
+    --accent: #059669;
+    --dark-bg: #0f172a;
+    --dark-card: #1e293b;
+    --dark-text: #f1f5f9;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode {
+    background-color: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+.section-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2.5rem;
+    transition: all 0.3s ease;
+}
+
+.dark-mode .section-card {
+    background: var(--dark-card);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.interactive-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+    background: #cbd5e1;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.dark-mode .interactive-slider {
+    background: #475569;
+}
+
+.interactive-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: 4px solid white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.dark-mode .interactive-slider::-webkit-slider-thumb {
+    border: 4px solid #1e293b;
+}
+
+.policy-badge {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 0.75rem;
+}
+
+.badge-semilla { background-color: #64748b; }
+.badge-cimiento { background-color: #0ea5e9; }
+.badge-nucleo { background-color: #ea580c; }
+
+.icon-lg { font-size: 2rem; margin-right: 1rem; }
+
+.formula-box {
+    background: #fef3c7;
+    border: 1px dashed #f59e0b;
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 1.1rem;
+}
+
+.dark-mode .formula-box {
+    background: #4a044e;
+    border-color: #a855f7;
+    color: #f0f4f8;
+}
+
+.policy-option:checked + label {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-color: #3b82f6;
+    z-index: 10;
+}
+
+/* Animaciones para la sección de coberturas */
+.coverage-card {
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.coverage-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.coverage-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.coverage-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Botón de modo oscuro */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dark-mode .theme-toggle {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+/* Botón de scroll to top */
+.scroll-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.scroll-top.visible {
+    opacity: 1;
+}
+
+/* Animaciones de entrada */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Efectos de gradiente en títulos */
+.gradient-text {
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dark-mode .gradient-text {
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Mejoras para el header */
+.main-header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    position: relative;
+    overflow: hidden;
+}
+
+.main-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: cover;
+}
+
+/* Efectos de hover en cards de equipo */
+.team-card {
+    transition: all 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .team-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Animación de pulsación para elementos importantes */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* CORRECCIONES DE COLORES PARA MODO OSCURO */
+.dark-mode .text-gray-700 {
+    color: #e2e8f0 !important;
+}
+
+.dark-mode .text-gray-600 {
+    color: #cbd5e1 !important;
+}
+
+.dark-mode .text-gray-500 {
+    color: #94a3b8 !important;
+}
+
+.dark-mode .text-blue-800 {
+    color: #93c5fd !important;
+}
+
+.dark-mode .text-green-800 {
+    color: #86efac !important;
+}
+
+.dark-mode .text-orange-600 {
+    color: #fdba74 !important;
+}
+
+.dark-mode .text-blue-600 {
+    color: #93c5fd !important;
+}
+
+.dark-mode .text-green-600 {
+    color: #86efac !important;
+}
+
+.dark-mode .text-purple-600 {
+    color: #c4b5fd !important;
+}
+
+.dark-mode .text-indigo-600 {
+    color: #a5b4fc !important;
+}
+
+.dark-mode .text-orange-500 {
+    color: #fdba74 !important;
+}
+
+.dark-mode .text-blue-500 {
+    color: #93c5fd !important;
+}
+
+.dark-mode .text-green-500 {
+    color: #86efac !important;
+}
+
+.dark-mode .text-purple-500 {
+    color: #c4b5fd !important;
+}
+
+.dark-mode .bg-blue-50 {
+    background-color: #1e3a8a !important;
+}
+
+.dark-mode .bg-green-50 {
+    background-color: #065f46 !important;
+}
+
+.dark-mode .bg-purple-50 {
+    background-color: #5b21b6 !important;
+}
+
+.dark-mode .bg-orange-50 {
+    background-color: #9a3412 !important;
+}
+
+/* Estilos para botones de descarga */
+.download-btn {
+    transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Logo placeholder */
+.logo-placeholder {
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Mejoras de contraste para modo oscuro */
+.dark-mode .bg-white {
+    background-color: #1e293b !important;
+}
+
+.dark-mode .text-gray-800 {
+    color: #e2e8f0 !important;
+}
+
+.dark-mode .text-gray-300 {
+    color: #cbd5e1 !important;
+}
+
+.dark-mode .text-gray-400 {
+    color: #94a3b8 !important;
+}
+
+/* Mejoras para las tarjetas de resultados */
+.dark-mode .bg-gray-800 {
+    background-color: #1e293b !important;
+}
+
+/* Ajustes para sliders en modo oscuro */
+.dark-mode .interactive-slider::-webkit-slider-thumb {
+    border: 4px solid #1e293b;
+}
+
+/* Sección de contacto - texto negro */
+.contact-section .text-black {
+    color: #000 !important;
+}
+
+/* CORRECCIONES ESPECÍFICAS SOLICITADAS */
+
+/* Punto 2 - Renta Anterior en verde */
+#labelRentaActual {
+    color: #16a34a !important; /* Verde */
+}
+
+/* Punto 3 - Compensación Oficial en azul fuerte */
+#labelCompensacionOficial {
+    color: #1d4ed8 !important; /* Azul fuerte */
+}
+
+/* Caso Sra. Elena - mantener colores originales en modo oscuro */
+.dark-mode .bg-green-100 {
+    background-color: #dcfce7 !important;
+}
+
+.dark-mode .text-green-800 {
+    color: #166534 !important;
+}
+
+.dark-mode .text-gray-700 {
+    color: #374151 !important;
+}
+
+.dark-mode .text-green-700 {
+    color: #15803d !important;
+}
+
+/* CAMBIOS SOLICITADOS PARA MODO OSCURO */
+
+/* Sección "Resumen Detallado de Coberturas" - texto blanco en modo oscuro */
+.dark-mode .coverage-card .text-gray-700 {
+    color: white !important;
+}
+
+/* Sección "4. Creatividad e Incentivos Adicionales" - texto blanco en modo oscuro */
+.dark-mode .bg-purple-50 .text-gray-700 {
+    color: white !important;
+}
+
+/* Sección "1. Fundamento en Investigación" - texto blanco en modo oscuro */
+.dark-mode .section-card .text-gray-700 {
+    color: white !important;
+}
+
+/* Sección "Documentos importantes" - texto blanco en modo oscuro */
+.dark-mode .bg-purple-50 .text-gray-700 {
+    color: white !important;
+}
+
+/* Punto 2 - Textos en blanco en modo oscuro */
+.dark-mode .renta-label {
+    color: white !important;
+}
+
+.dark-mode .renta-title {
+    color: white !important;
+}
+
+/* Punto 3 - Textos en blanco en modo oscuro */
+.dark-mode .expropiacion-label {
+    color: white !important;
+}
+
+.dark-mode .expropiacion-title {
+    color: white !important;
+}
+
+/* Texto de la Sra. Elena en negro en modo oscuro */
+.dark-mode .bg-green-100 .text-gray-700 {
+    color: #000 !important;
+}

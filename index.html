@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raíces Seguras: Protección Integral y Creatividad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-6 md:p-12 max-w-6xl mx-auto">
+    <!-- Botón de modo oscuro -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+    
+    <!-- Botón de scroll to top -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- HEADER & INTRO -->
+    <header class="text-center mb-12 main-header text-white p-6 rounded-xl relative fade-in">
+        <div class="flex flex-col items-center">
+            <div class="logo-container mb-4">
+                <img src="logo.jpg" alt="Raíces Seguras" class="w-32 h-32 rounded-full mx-auto object-cover">
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-3 tracking-tight">RAÍCES SEGURAS</h1>
+            <p class="text-xl text-blue-200">El Incentivo Final: Creatividad y Soluciones Reales</p>
+            <div class="mt-6 flex justify-center">
+                <div class="w-24 h-1 bg-white rounded-full"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN 1: CONTEXTO Y FUENTES CONFIABLES -->
+    <section class="section-card border-t-4 border-orange-500 fade-in">
+        <h2 class="text-3xl font-bold mb-6 text-orange-600 flex items-center">
+            <i class="fa-solid fa-earth-americas icon-lg"></i>
+            1. Fundamento en Investigación (Gentrificación)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <p class="text-lg mb-4 font-semibold">El problema es real, documentado por fuentes confiables:</p>
+                <ul class="space-y-3 text-gray-700">
+                    <li class="flex items-start"><i class="fa-solid fa-location-dot text-red-500 mt-1 mr-2"></i> La gentrificación pisa fuerte en CDMX, Oaxaca y Mérida (El Economista).</li>
+                    <li class="flex items-start"><i class="fa-solid fa-house-damage text-red-500 mt-1 mr-2"></i> La SCJN ha invalidado aumentos del predial en Mérida por riesgo de desplazamiento.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-money-bill-wave text-red-500 mt-1 mr-2"></i> El precio de la vivienda se dispara en Monterrey y otras urbes (El Financiero).</li>
+                </ul>
+                <div class="mt-6 p-4 bg-orange-50 rounded-lg text-sm italic">
+                    <p>Raíces Seguras no es una idea abstracta; responde a una emergencia social y legal en México.</p>
+                </div>
+            </div>
+            <div class="relative h-64">
+                <canvas id="researchChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: SIMULACIÓN INTERACTIVA (AUMENTO RENTA) -->
+    <section class="section-card border-t-4 border-blue-500 fade-in">
+        <h2 class="text-3xl font-bold mb-6 text-blue-600 flex items-center">
+            <i class="fa-solid fa-chart-line icon-lg"></i>
+            2. Simulación: Aumento Abrupto de Renta (Hogares y Locales)
+        </h2>
+        <p class="mb-8 text-gray-600">Compara el apoyo recibido bajo cada uno de los tres paquetes. (El Incremento Injustificado se calcula sobre el excedente del porcentaje de tolerancia establecido).</p>
+        <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+           
+            <!-- Selector de Póliza -->
+            <div class="mb-8 flex flex-wrap justify-center gap-4">
+                <h3 class="w-full text-center font-bold text-lg text-blue-800 mb-3 renta-title">Nivel de Póliza (Renta Injustificada)</h3>
+                <!-- Semilla Option -->
+                <input type="radio" id="renta-semilla" name="policyLevel" value="0.20" class="policy-option hidden" checked>
+                <label for="renta-semilla" class="flex flex-col items-center p-4 w-32 border-2 border-gray-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                    <span class="policy-badge badge-semilla">Semilla</span>
+                    <span class="text-2xl font-bold text-gray-800">20%</span>
+                    <span class="text-xs text-gray-500">Cobertura</span>
+                </label>
+                <!-- Cimiento Option -->
+                <input type="radio" id="renta-cimiento" name="policyLevel" value="0.40" class="policy-option hidden">
+                <label for="renta-cimiento" class="flex flex-col items-center p-4 w-32 border-2 border-blue-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                    <span class="policy-badge badge-cimiento">Cimiento</span>
+                    <span class="text-2xl font-bold text-blue-800">40%</span>
+                    <span class="text-xs text-gray-500">Cobertura</span>
+                </label>
+                <!-- Núcleo Option -->
+                <input type="radio" id="renta-nucleo" name="policyLevel" value="0.70" class="policy-option hidden">
+                <label for="renta-nucleo" class="flex flex-col items-center p-4 w-32 border-2 border-orange-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                    <span class="policy-badge badge-nucleo">Núcleo</span>
+                    <span class="text-2xl font-bold text-orange-800">70%</span>
+                    <span class="text-xs text-gray-500">Cobertura</span>
+                </label>
+            </div>
+            <!-- Sliders de Renta -->
+            <div class="mb-8">
+                <label class="block font-bold mb-2 text-gray-700 renta-label">Renta Anterior: <span id="labelRentaActual" class="text-green-600 text-2xl font-extrabold">$30,000</span></label>
+                <input type="range" min="10000" max="60000" step="1000" value="30000" class="interactive-slider bg-blue-300" id="sliderRentaActual">
+            </div>
+            <div class="mb-8">
+                <label class="block font-bold mb-2 text-gray-700 renta-label">Nueva Renta Exigida: <span id="labelRentaNueva" class="text-red-600 text-2xl font-extrabold">$45,000</span></label>
+                <input type="range" min="10000" max="120000" step="1000" value="45000" class="interactive-slider bg-red-300" id="sliderRentaNueva">
+            </div>
+            <!-- Nueva barra de Tolerancia -->
+            <div class="mb-8">
+                <label class="block font-bold mb-2 text-gray-700 renta-label">Tolerancia de Aumento: <span id="labelTolerancia" class="text-purple-600 text-2xl font-extrabold">10%</span></label>
+                <input type="range" min="1" max="10" step="1" value="10" class="interactive-slider bg-purple-300" id="sliderTolerancia">
+                <div class="flex justify-between text-xs text-gray-500 mt-1">
+                    <span>1%</span>
+                    <span>2%</span>
+                    <span>3%</span>
+                    <span>4%</span>
+                    <span>5%</span>
+                    <span>6%</span>
+                    <span>7%</span>
+                    <span>8%</span>
+                    <span>9%</span>
+                    <span>10%</span>
+                </div>
+            </div>
+            <!-- Resultados -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8 text-center">
+                <div class="p-4 bg-white rounded-lg shadow-md">
+                    <div class="text-xs text-gray-500 uppercase font-bold">Aumento Bruto</div>
+                    <div class="text-2xl font-bold text-gray-800" id="resAumentoTotal"></div>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-md">
+                    <div class="text-xs text-gray-500 uppercase font-bold">Inc. Injustificado</div>
+                    <div class="text-2xl font-bold text-gray-800" id="resInjustificado"></div>
+                </div>
+                <div id="coverageResultBox" class="p-4 text-white rounded-lg shadow-lg border-2 border-white transition duration-500 pulse">
+                    <div class="text-xs uppercase font-bold" id="resCoverageLabel">COBERTURA SEMILLA (20%)</div>
+                    <div class="text-3xl font-extrabold" id="resCobertura"></div>
+                    <div class="text-xs mt-1">APOYO MENSUAL</div>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-md">
+                    <div class="text-xs text-gray-500 uppercase font-bold">Pago Final del Cliente</div>
+                    <div class="text-2xl font-bold text-blue-900" id="resUsuario"></div>
+                </div>
+            </div>
+        </div>
+        <div class="formula-box mt-6">
+            <p>Fórmula Renta: Inc. Injustificado = (Nueva Renta - Renta Anterior) - (Renta Anterior × Tolerancia)</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: ESTUDIO DE CASO ILUSTRATIVO (EXPROPIACIÓN) -->
+    <section class="section-card border-t-4 border-green-500 fade-in">
+        <h2 class="text-3xl font-bold mb-6 text-green-600 flex items-center">
+            <i class="fa-solid fa-handshake icon-lg"></i>
+            3. Estudio de Caso y Simulación: Protección Patrimonial (Expropiación)
+        </h2>
+       
+        <!-- Caso Estático -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-green-100 p-6 rounded-lg mb-8">
+            <div class="col-span-2">
+                <h3 class="text-xl font-bold mb-2 text-green-800">Caso Fijo: Desplazamiento por Obra Pública (Sra. Elena)</h3>
+                <p class="text-gray-700 mb-4">La Sra. Elena recibe una compensación oficial de $800,000 MXN. El avalúo justo independiente es de $1,500,000 MXN.</p>
+                <p class="text-sm italic text-green-700">La diferencia ($700,000) es el riesgo que Raíces Seguras cubre. Con la Póliza NÚCLEO, la Sra. Elena recibe el 100% de esta diferencia.</p>
+            </div>
+            <div class="text-center p-4 bg-white rounded-xl shadow-lg border-l-4 border-green-600">
+                <div class="text-xs text-gray-500 uppercase font-bold">Diferencia Cubierta (Núcleo)</div>
+                <div class="text-3xl font-extrabold text-green-600 my-2">$700,000 MXN</div>
+                <p class="text-xs text-gray-600">Indemnización Total.</p>
+            </div>
+        </div>
+        <!-- Simulación Dinámica de Expropiación -->
+        <h3 class="text-xl font-bold mb-4 text-green-800 border-b pb-2 border-green-300">Simulación: ¿Cuánto cubre cada póliza en un caso genérico?</h3>
+        <div class="bg-green-50 p-6 rounded-xl border border-green-200">
+           
+            <!-- Selector de Póliza para Expropiación -->
+            <div class="mb-8 flex flex-wrap justify-center gap-4">
+                <h3 class="w-full text-center font-bold text-lg text-green-800 mb-3 expropiacion-title">Nivel de Póliza (Cobertura de Diferencia)</h3>
+                <!-- Semilla Option (30%) -->
+                <input type="radio" id="expro-semilla" name="exproPolicyLevel" value="0.30" class="policy-option hidden" checked>
+                <label for="expro-semilla" class="flex flex-col items-center p-4 w-32 border-2 border-gray-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                    <span class="policy-badge badge-semilla">Semilla</span>
+                    <span class="text-2xl font-bold text-gray-800">30%</span>
+                    <span class="text-xs text-gray-500">Cobertura</span>
+                </label>
+                <!-- Cimiento Option (60%) -->
+                <input type="radio" id="expro-cimiento" name="exproPolicyLevel" value="0.60" class="policy-option hidden">
+                <label for="expro-cimiento" class="flex flex-col items-center p-4 w-32 border-2 border-blue-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                    <span class="policy-badge badge-cimiento">Cimiento</span>
+                    <span class="text-2xl font-bold text-blue-800">60%</span>
+                    <span class="text-xs text-gray-500">Cobertura</span>
+                </label>
+                <!-- Núcleo Option (100%) -->
+                <input type="radio" id="expro-nucleo" name="exproPolicyLevel" value="1.00" class="policy-option hidden">
+                <label for="expro-nucleo" class="flex flex-col items-center p-4 w-32 border-2 border-orange-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                    <span class="policy-badge badge-nucleo">Núcleo</span>
+                    <span class="text-2xl font-bold text-orange-800">100%</span>
+                    <span class="text-xs text-gray-500">Cobertura</span>
+                </label>
+            </div>
+            <!-- Sliders de Valores -->
+            <div class="mb-8">
+                <label class="block font-bold mb-2 text-gray-700 expropiacion-label">Compensación Oficial (MXN): <span id="labelCompensacionOficial" class="text-blue-700 text-2xl font-extrabold">$800,000</span></label>
+                <input type="range" min="100000" max="2000000" step="100000" value="800000" class="interactive-slider bg-green-300" id="sliderCompensacionOficial">
+            </div>
+            <div class="mb-8">
+                <label class="block font-bold mb-2 text-gray-700 expropiacion-label">Valor Justo de Avalúo (MXN): <span id="labelValorJusto" class="text-red-600 text-2xl font-extrabold">$1,500,000</span></label>
+                <input type="range" min="100000" max="3000000" step="100000" value="1500000" class="interactive-slider bg-red-300" id="sliderValorJusto">
+            </div>
+            <!-- Resultados de Expropiación -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8 text-center">
+                <div class="p-4 bg-white rounded-lg shadow-md">
+                    <div class="text-xs text-gray-500 uppercase font-bold">Diferencia Insuficiente</div>
+                    <div class="text-2xl font-bold text-gray-800" id="resDiferenciaInsuficiente"></div>
+                </div>
+                <div id="resExproCoberturaBox" class="p-4 text-white rounded-lg shadow-lg border-2 border-white transition duration-500 pulse">
+                    <div class="text-xs uppercase font-bold" id="resExproCoverageLabel">INDEMNIZACIÓN (30%)</div>
+                    <div class="text-3xl font-extrabold" id="resIndemnizacion"></div>
+                    <div class="text-xs mt-1">APOYO DE PÓLIZA</div>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-md md:col-span-2">
+                    <div class="text-xs text-gray-500 uppercase font-bold">Monto Total Recibido (Comp. Oficial + Indem.)</div>
+                    <div class="text-3xl font-bold text-blue-900" id="resTotalCliente"></div>
+                </div>
+            </div>
+        </div>
+        <div class="formula-box mt-6 bg-green-50">
+            <p>Fórmula Expropiación: Diferencia Insuficiente = Valor Justo - Compensación Oficial</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: CREATIVIDAD Y ORIGINALIDAD - LA RUTA DEL VALOR -->
+    <section class="section-card border-t-4 border-purple-500 fade-in">
+        <h2 class="text-3xl font-bold mb-6 text-purple-600 flex items-center">
+            <i class="fa-solid fa-lightbulb icon-lg"></i>
+            4. Creatividad e Incentivos Adicionales
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-purple-50 p-4 rounded-lg text-center team-card">
+                <i class="fa-solid fa-file-shield text-purple-600 text-3xl mb-2"></i>
+                <h3 class="font-bold text-lg">Protección de Identidad Comercial</h3>
+                <p class="text-sm text-gray-700 mt-1">La póliza NÚCLEO incluye la Gestión Total del Registro de Marca ante el IMPI para negocios tradicionales. Protegemos el nombre, no solo el local.</p>
+            </div>
+            <div class="bg-purple-50 p-4 rounded-lg text-center team-card">
+                <i class="fa-solid fa-map-location-dot text-purple-600 text-3xl mb-2"></i>
+                <h3 class="font-bold text-lg">Alertas Territoriales</h3>
+                <p class="text-sm text-gray-700 mt-1">Ofrecemos reportes trimestrales (NÚCLEO) de inversión, licencias comerciales y densidad turística para anticipar el riesgo de gentrificación.</p>
+            </div>
+            <div class="bg-purple-50 p-4 rounded-lg text-center team-card">
+                <i class="fa-solid fa-gavel text-purple-600 text-3xl mb-2"></i>
+                <h3 class="font-bold text-lg">Asistencia Exclusiva (Núcleo)</h3>
+                <p class="text-sm text-gray-700 mt-1">Diseño de estrategia legal y territorial a 5 años. Consultoría especializada para la permanencia frente a proyectos de desarrollo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETALLE DE COBERTURAS POR PAQUETE -->
+    <section class="section-card mt-10 border-t-4 border-gray-500 fade-in">
+        <h2 class="text-2xl font-bold mb-6 text-gray-700 gradient-text">Resumen Detallado de Coberturas</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Columna Semilla -->
+            <div class="p-4 border-2 border-gray-300 rounded-lg coverage-card bg-white">
+                <span class="policy-badge badge-semilla">SEMILLA</span>
+                <h3 class="text-xl font-bold mb-3">Protección Básica</h3>
+                <ul class="text-sm space-y-2 list-disc list-inside text-gray-700">
+                    <li>Desalojo: Hasta 30% gastos comprobables.</li>
+                    <li>Expropiación: 30% de la diferencia justa.</li>
+                    <li>Renta Injustificada: 20% del incremento injustificado.</li>
+                    <li>Avalúo: Tarifa preferencial.</li>
+                </ul>
+            </div>
+            <!-- Columna Cimiento -->
+            <div class="p-4 border-2 border-blue-400 rounded-lg coverage-card bg-blue-50">
+                <span class="policy-badge badge-cimiento">CIMIENTO</span>
+                <h3 class="text-xl font-bold mb-3">Protección Intermedia</h3>
+                <ul class="text-sm space-y-2 list-disc list-inside text-gray-700">
+                    <li>Desalojo: Hasta 60% gastos.</li>
+                    <li>Expropiación: 60% de la diferencia justa.</li>
+                    <li>Renta Injustificada: 40% del incremento.</li>
+                    <li>Identidad Comercial: Guía y Tarifa Preferencial IMPI.</li>
+                    <li>Reubicación: Gestoría y revisión de contratos.</li>
+                </ul>
+            </div>
+            <!-- Columna Núcleo -->
+            <div class="p-4 border-2 border-orange-400 rounded-lg coverage-card bg-orange-50">
+                <span class="policy-badge badge-nucleo">NÚCLEO</span>
+                <h3 class="text-xl font-bold mb-3">Protección Total</h3>
+                <ul class="text-sm space-y-2 list-disc list-inside text-gray-700">
+                    <li>Desalojo: 100% gastos + Asistencia Integral.</li>
+                    <li>Expropiación: 100% de la diferencia justa.</li>
+                    <li>Renta Injustificada: 70% del incremento (hasta 12 meses).</li>
+                    <li>Identidad Comercial: Registro, Monitoreo y Defensa IMPI.</li>
+                    <li>Asistencia Exclusiva: Estrategia Territorial y Plan de Permanencia.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE DESCARGAS -->
+    <section class="section-card border-t-4 border-purple-500 fade-in">
+        <h2 class="text-3xl font-bold mb-6 text-purple-600 flex items-center">
+            <i class="fa-solid fa-file-download icon-lg"></i>
+            Documentos importantes
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-purple-50 p-6 rounded-xl text-center team-card">
+                <i class="fa-solid fa-file-contract text-purple-600 text-4xl mb-4"></i>
+                <h3 class="font-bold text-xl mb-2">Documento base del ejercicio</h3>
+                <p class="text-gray-700 mb-4">Descarga el documento completo en el que se basa este proyecto.</p>
+                <a href="bases.pdf" download class="download-btn bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105 inline-block">
+                    <i class="fas fa-download mr-2"></i>
+                    Descargar PDF
+                </a>
+            </div>
+            <div class="bg-purple-50 p-6 rounded-xl text-center team-card">
+                <i class="fa-solid fa-scale-balanced text-purple-600 text-4xl mb-4"></i>
+                <h3 class="font-bold text-xl mb-2">Condiciones generales</h3>
+                <p class="text-gray-700 mb-4">Consulta los términos y condiciones de nuestros servicios.</p>
+                <a href="condiciones.pdf" download class="download-btn bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105 inline-block">
+                    <i class="fas fa-download mr-2"></i>
+                    Descargar PDF
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DEL EQUIPO -->
+    <section class="section-card mt-10 border-t-4 border-indigo-500 fade-in">
+        <h2 class="text-2xl font-bold mb-6 text-indigo-600 flex items-center">
+            <i class="fa-solid fa-users icon-lg"></i>
+            Nuestro Equipo
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="team-card bg-white p-6 rounded-lg text-center">
+                <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-user text-indigo-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Cedillo Magaña Kevin Neftalí</h3>
+            </div>
+            <div class="team-card bg-white p-6 rounded-lg text-center">
+                <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-user text-indigo-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">García Maldonado Dylan Francisco</h3>
+            </div>
+            <div class="team-card bg-white p-6 rounded-lg text-center">
+                <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-user text-indigo-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Saldaña Amable Ana Sofía</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section class="section-card border-t-4 border-indigo-500 fade-in mb-8 contact-section">
+        <h2 class="text-3xl font-bold mb-6 text-indigo-600 flex items-center">
+            <i class="fa-solid fa-phone icon-lg"></i>
+            Contáctanos
+        </h2>
+        <div class="flex flex-col md:flex-row items-center justify-between bg-indigo-50 p-6 rounded-xl">
+            <div class="mb-4 md:mb-0">
+                <p class="text-lg font-semibold text-black">¿Tienes preguntas sobre nuestros servicios?</p>
+                <p class="text-black">Estamos aquí para ayudarte</p>
+            </div>
+            <a href="https://w.app/cf7qwn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105 flex items-center">
+                <i class="fas fa-phone mr-2"></i>
+                Habla con nosotros
+            </a>
+        </div>
+    </section>
+
+    <footer class="text-center text-gray-500 text-sm mt-12 pt-6 border-t border-gray-300">
+        Esta infografía interactiva es una representación del valor e impacto de Raíces Seguras.
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
